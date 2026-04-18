@@ -1,0 +1,294 @@
+{
+    "_meta": {
+        "source": "ICE v3.0 (Inventory of Carbon and Energy) — Hammond & Jones, Univ. of Bath. Values are representative for early-design embodied carbon estimation; verify against latest ICE/EPDs for production decisions.",
+        "version": "1.0.0",
+        "units": "ec_a1_a3 in kgCO2e/kg; density in kg/m3; cost in USD/m3",
+        "stage_split": {
+            "A1": 0.40,
+            "A2": 0.05,
+            "A3": 0.55,
+            "A4_kgCO2e_per_kg_km": 0.00010,
+            "A5_default_waste_pct": 0.05
+        }
+    },
+    "concrete_normal": {
+        "name": "Concrete, normal-strength (RC30)",
+        "category": "concrete",
+        "density_kg_m3": 2400,
+        "cost_usd_per_m3": 120,
+        "ec_a1_a3_per_kg": 0.142,
+        "u_value_w_m2k": 1.65
+    },
+    "concrete_high_strength": {
+        "name": "Concrete, high-strength (RC40-50)",
+        "category": "concrete",
+        "density_kg_m3": 2450,
+        "cost_usd_per_m3": 165,
+        "ec_a1_a3_per_kg": 0.165,
+        "u_value_w_m2k": 1.65
+    },
+    "concrete_aerated": {
+        "name": "Aerated autoclaved concrete (AAC)",
+        "category": "concrete",
+        "density_kg_m3": 600,
+        "cost_usd_per_m3": 145,
+        "ec_a1_a3_per_kg": 0.300,
+        "u_value_w_m2k": 0.16
+    },
+    "concrete_lightweight": {
+        "name": "Lightweight concrete",
+        "category": "concrete",
+        "density_kg_m3": 1800,
+        "cost_usd_per_m3": 155,
+        "ec_a1_a3_per_kg": 0.180,
+        "u_value_w_m2k": 0.85
+    },
+    "concrete_low_carbon": {
+        "name": "Low-carbon concrete (50% GGBS)",
+        "category": "concrete",
+        "density_kg_m3": 2380,
+        "cost_usd_per_m3": 140,
+        "ec_a1_a3_per_kg": 0.073,
+        "u_value_w_m2k": 1.65
+    },
+    "steel_universal": {
+        "name": "Steel, universal beam/column (BOF)",
+        "category": "steel",
+        "density_kg_m3": 7850,
+        "cost_usd_per_m3": 6800,
+        "ec_a1_a3_per_kg": 1.550,
+        "u_value_w_m2k": 50.0
+    },
+    "steel_recycled": {
+        "name": "Steel, EAF (90% recycled scrap)",
+        "category": "steel",
+        "density_kg_m3": 7850,
+        "cost_usd_per_m3": 6500,
+        "ec_a1_a3_per_kg": 0.800,
+        "u_value_w_m2k": 50.0
+    },
+    "steel_rebar": {
+        "name": "Steel, reinforcement bar",
+        "category": "steel",
+        "density_kg_m3": 7850,
+        "cost_usd_per_m3": 6200,
+        "ec_a1_a3_per_kg": 1.400,
+        "u_value_w_m2k": 50.0
+    },
+    "steel_deck": {
+        "name": "Steel, galvanized deck",
+        "category": "steel",
+        "density_kg_m3": 7850,
+        "cost_usd_per_m3": 7100,
+        "ec_a1_a3_per_kg": 2.450,
+        "u_value_w_m2k": 50.0
+    },
+    "brick_clay_solid": {
+        "name": "Brick, solid clay",
+        "category": "masonry",
+        "density_kg_m3": 1700,
+        "cost_usd_per_m3": 280,
+        "ec_a1_a3_per_kg": 0.240,
+        "u_value_w_m2k": 0.77
+    },
+    "brick_clay_perforated": {
+        "name": "Brick, perforated clay",
+        "category": "masonry",
+        "density_kg_m3": 1500,
+        "cost_usd_per_m3": 260,
+        "ec_a1_a3_per_kg": 0.210,
+        "u_value_w_m2k": 0.62
+    },
+    "block_concrete": {
+        "name": "Concrete block (medium-density)",
+        "category": "masonry",
+        "density_kg_m3": 1900,
+        "cost_usd_per_m3": 140,
+        "ec_a1_a3_per_kg": 0.100,
+        "u_value_w_m2k": 1.13
+    },
+    "block_aac": {
+        "name": "AAC block (lightweight)",
+        "category": "masonry",
+        "density_kg_m3": 600,
+        "cost_usd_per_m3": 175,
+        "ec_a1_a3_per_kg": 0.300,
+        "u_value_w_m2k": 0.16
+    },
+    "clt": {
+        "name": "Cross-laminated timber (CLT)",
+        "category": "timber",
+        "density_kg_m3": 480,
+        "cost_usd_per_m3": 950,
+        "ec_a1_a3_per_kg": 0.430,
+        "u_value_w_m2k": 0.13
+    },
+    "glulam": {
+        "name": "Glue-laminated timber (Glulam)",
+        "category": "timber",
+        "density_kg_m3": 480,
+        "cost_usd_per_m3": 1250,
+        "ec_a1_a3_per_kg": 0.510,
+        "u_value_w_m2k": 0.13
+    },
+    "timber_softwood_kd": {
+        "name": "Timber, kiln-dried softwood",
+        "category": "timber",
+        "density_kg_m3": 470,
+        "cost_usd_per_m3": 620,
+        "ec_a1_a3_per_kg": 0.263,
+        "u_value_w_m2k": 0.13
+    },
+    "timber_hardwood": {
+        "name": "Timber, kiln-dried hardwood",
+        "category": "timber",
+        "density_kg_m3": 720,
+        "cost_usd_per_m3": 1450,
+        "ec_a1_a3_per_kg": 0.400,
+        "u_value_w_m2k": 0.16
+    },
+    "plywood": {
+        "name": "Plywood",
+        "category": "timber",
+        "density_kg_m3": 540,
+        "cost_usd_per_m3": 880,
+        "ec_a1_a3_per_kg": 0.810,
+        "u_value_w_m2k": 0.14
+    },
+    "mineral_wool": {
+        "name": "Mineral wool insulation",
+        "category": "insulation",
+        "density_kg_m3": 100,
+        "cost_usd_per_m3": 110,
+        "ec_a1_a3_per_kg": 1.200,
+        "u_value_w_m2k": 0.038
+    },
+    "eps_insulation": {
+        "name": "EPS expanded polystyrene",
+        "category": "insulation",
+        "density_kg_m3": 30,
+        "cost_usd_per_m3": 95,
+        "ec_a1_a3_per_kg": 2.550,
+        "u_value_w_m2k": 0.036
+    },
+    "pir_insulation": {
+        "name": "PIR rigid insulation",
+        "category": "insulation",
+        "density_kg_m3": 35,
+        "cost_usd_per_m3": 165,
+        "ec_a1_a3_per_kg": 4.260,
+        "u_value_w_m2k": 0.022
+    },
+    "cellulose_insulation": {
+        "name": "Cellulose (recycled paper)",
+        "category": "insulation",
+        "density_kg_m3": 50,
+        "cost_usd_per_m3": 75,
+        "ec_a1_a3_per_kg": 0.067,
+        "u_value_w_m2k": 0.040
+    },
+    "wood_fibre_board": {
+        "name": "Wood-fibre insulation board",
+        "category": "insulation",
+        "density_kg_m3": 200,
+        "cost_usd_per_m3": 220,
+        "ec_a1_a3_per_kg": 0.420,
+        "u_value_w_m2k": 0.039
+    },
+    "glass_double_glazed": {
+        "name": "Glass, double-glazed unit",
+        "category": "glass",
+        "density_kg_m3": 2500,
+        "cost_usd_per_m3": 9500,
+        "ec_a1_a3_per_kg": 1.440,
+        "u_value_w_m2k": 1.40
+    },
+    "glass_triple_glazed": {
+        "name": "Glass, triple-glazed unit",
+        "category": "glass",
+        "density_kg_m3": 2500,
+        "cost_usd_per_m3": 13800,
+        "ec_a1_a3_per_kg": 1.550,
+        "u_value_w_m2k": 0.80
+    },
+    "aluminum_extruded": {
+        "name": "Aluminum, extruded (virgin)",
+        "category": "metal",
+        "density_kg_m3": 2700,
+        "cost_usd_per_m3": 8400,
+        "ec_a1_a3_per_kg": 13.100,
+        "u_value_w_m2k": 200.0
+    },
+    "aluminum_recycled": {
+        "name": "Aluminum, recycled",
+        "category": "metal",
+        "density_kg_m3": 2700,
+        "cost_usd_per_m3": 6700,
+        "ec_a1_a3_per_kg": 1.690,
+        "u_value_w_m2k": 200.0
+    },
+    "gypsum_board": {
+        "name": "Gypsum plasterboard",
+        "category": "board",
+        "density_kg_m3": 800,
+        "cost_usd_per_m3": 240,
+        "ec_a1_a3_per_kg": 0.390,
+        "u_value_w_m2k": 0.21
+    },
+    "gypsum_fiberboard": {
+        "name": "Gypsum-fibre board",
+        "category": "board",
+        "density_kg_m3": 1100,
+        "cost_usd_per_m3": 380,
+        "ec_a1_a3_per_kg": 0.500,
+        "u_value_w_m2k": 0.32
+    },
+    "bitumen_membrane": {
+        "name": "Bitumen waterproof membrane",
+        "category": "roofing",
+        "density_kg_m3": 1100,
+        "cost_usd_per_m3": 1850,
+        "ec_a1_a3_per_kg": 0.550,
+        "u_value_w_m2k": 0.17
+    },
+    "clay_tile": {
+        "name": "Clay roof tile",
+        "category": "roofing",
+        "density_kg_m3": 1900,
+        "cost_usd_per_m3": 410,
+        "ec_a1_a3_per_kg": 0.450,
+        "u_value_w_m2k": 0.85
+    },
+    "concrete_tile": {
+        "name": "Concrete roof tile",
+        "category": "roofing",
+        "density_kg_m3": 2100,
+        "cost_usd_per_m3": 290,
+        "ec_a1_a3_per_kg": 0.200,
+        "u_value_w_m2k": 1.10
+    },
+    "timber_solid_door": {
+        "name": "Solid timber door",
+        "category": "door",
+        "density_kg_m3": 720,
+        "cost_usd_per_m3": 2400,
+        "ec_a1_a3_per_kg": 0.400,
+        "u_value_w_m2k": 1.85
+    },
+    "steel_door": {
+        "name": "Steel door (insulated)",
+        "category": "door",
+        "density_kg_m3": 7850,
+        "cost_usd_per_m3": 9200,
+        "ec_a1_a3_per_kg": 1.550,
+        "u_value_w_m2k": 1.20
+    },
+    "aluminum_door": {
+        "name": "Aluminum door (thermal break)",
+        "category": "door",
+        "density_kg_m3": 2700,
+        "cost_usd_per_m3": 7800,
+        "ec_a1_a3_per_kg": 6.500,
+        "u_value_w_m2k": 1.40
+    }
+}

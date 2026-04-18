@@ -1,0 +1,51 @@
+# ----------------------------------------------------------------------
+# Runtime data: per-job uploads, status, results, logs.
+# Keep the directories themselves (via .gitkeep) but ignore everything inside.
+# ----------------------------------------------------------------------
+storage/uploads/*
+storage/jobs/*
+storage/results/*
+storage/logs/*
+!storage/uploads/.gitkeep
+!storage/jobs/.gitkeep
+!storage/results/.gitkeep
+!storage/logs/.gitkeep
+
+# ----------------------------------------------------------------------
+# Secrets — keep db.example.php in the repo, ignore the real db.php
+# (Users copy db.example.php → db.php and fill in real credentials.)
+# ----------------------------------------------------------------------
+config/db.php
+
+# ----------------------------------------------------------------------
+# Claude Code session/cache
+# ----------------------------------------------------------------------
+.claude/
+
+# ----------------------------------------------------------------------
+# Editor / OS noise
+# ----------------------------------------------------------------------
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# ----------------------------------------------------------------------
+# PHP / build noise
+# ----------------------------------------------------------------------
+*.log
+.phpunit.cache
+composer.lock
+# /vendor/ at the repo root would be a future composer install dir.
+# Note: lib/pdf/vendor/tcpdf/ is intentionally committed (NOT ignored) so
+# the app stays self-contained without composer.
+/vendor/
+
+# ----------------------------------------------------------------------
+# Local backups
+# ----------------------------------------------------------------------
+*.bak
+*.orig

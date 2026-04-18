@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Embodied Carbon Calculator</title>
+<link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+
+<!-- ===================== HEADER ===================== -->
+<header class="topbar">
+    <div class="brand">
+        <span class="logo">CO<sub>2</sub></span>
+        <h1>Embodied Carbon Calculator</h1>
+    </div>
+    <div class="topbar-meta">
+        <span id="job-id-display" class="job-id"></span>
+        <button id="btn-new-project" class="btn btn-ghost">New Project</button>
+    </div>
+</header>
+
+<!-- ===================== STEP RAIL ===================== -->
+<nav class="steprail">
+    <ol>
+        <li id="step-1" class="active"><span>1</span> Project</li>
+        <li id="step-2"><span>2</span> Upload</li>
+        <li id="step-3"><span>3</span> Materials</li>
+        <li id="step-4"><span>4</span> Baseline</li>
+        <li id="step-5"><span>5</span> Optimize</li>
+        <li id="step-6"><span>6</span> Results</li>
+        <li id="step-7"><span>7</span> Report</li>
+    </ol>
+</nav>
+
+<main class="layout">
+
+<!-- ===================== SECTION 1: PROJECT ===================== -->
+<section id="sec-project" class="card visible">
+    <h2>1. Project Setup</h2>
+    <form id="project-form" class="grid-2col">
+        <label>Project name
+            <input type="text" id="f-project-name" placeholder="e.g. Office Block Variant A" required>
+        </label>
+        <label>Building type
+            <select id="f-building-type" required>
+                <option value="">— select —</option>
+                <option value="residential">Residential</option>
+                <option value="office">Office</option>
+                <option value="retail">Retail</option>
+                <option value="industrial">Industrial</option>
+                <option value="educational">Educational</option>
+                <option value="healthcare">Healthcare</option>
+                <option value="other">Other</option>
+            </select>
+        </label>
+        <label>Location (city, country)
+            <input type="text" id="f-location" placeholder="e.g. Mumbai, India" required>
+        </label>
+        <label>Lifecycle stages
+            <span class="check-row">
+                <label class="inline"><input type="checkbox" name="stage" value="A1" checked> A1 Product</label>
+                <label class="inline"><input type="checkbox" name="stage" value="A2" checked> A2 Transport</label>
+                <label class="inline"><input type="checkbox" name="stage" value="A3" checked> A3 Manufacturing</label>
+                <label class="inline"><input type="checkbox" name="stage" value="A4" checked> A4 Site Transport</label>
+                <label class="inline"><input type="checkbox" name="stage" value="A5" checked> A5 Install/Waste</label>
+            </span>
+        </label>
+        <label class="full-width">
+            <button type="submit" class="btn btn-primary">Create Project &rarr;</button>
+        </label>
+    </form>
+</section>
+
+<!-- ===================== SECTION 2: UPLOAD ===================== -->
+<section id="sec-upload" class="card hidden">
+    <h2>2. Upload 3D Model</h2>
+    <div id="dropzone" class="dropzone">
+        <p class="drop-prompt">Drop a <code>.obj</code>, <code>.gltf</code>, or <code>.ifc</code> file here</p>
+        <p class="drop-or">— or —</p>
+        <input type="file" id="file-input" accept=".obj,.gltf,.ifc" hidden>
+        <button id="btn-browse" class="btn">Browse Files</button>
+        <p class="muted">Max 25 MB. Larger models should be simplified in your CAD tool.</p>
+    </div>
+    <div id="upload-progress" class="hidden">
+        <div class="progress-bar"><div class="progress-fill" id="upload-fill"></div></div>
+        <p id="upload-status"></p>
+    </div>
+    <div id="parse-status" class="hidden">
+        <div class="spinner"></div>
+        <p id="parse-text">Parsing model…</p>
+    </div>
+</section>
+
+<!-- ===================== SECTION 3: MATERIALS ===================== -->
+<section id="sec-materials" class="card hidden">
+    <h2>3. Material Assignment</h2>
+    <p class="muted">Default materials assigned by element type. Edit any row to override.</p>
+    <div id="materials-summary" class="summary-row"></div>
+    <div class="table-wrap">
+        <table id="materials-table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Type</th>
+                    <th>Name</th>
+                    <th>Volume (m³)</th>
+                    <th>Area (m²)</th>
+                    <th>Material</th>
+                    <th>Thickness (mm)</th>
+                </tr>
+            </thead>
+            <tbody><!-- filled by app.js --></tbody>
+        </table>
+    </div>
+    <div id="ifc-unmapped" class="hidden warning-box">
+        <strong>IFC elements need manual mapping.</strong>
+        <p>The simplified IFC parser couldn't fully resolve geometry/type for these elements. Pick a type and provide volume/area estimates:</p>
+        <div class="table-wrap">
+            <table id="ifc-unmapped-table">
+                <thead>
+                    <tr>
+                        <th>Element</th>
+                        <th>IFC type</th>
+                        <th>Type</th>
+                        <th>Volume (m³)</th>
+                        <th>Area (m²)</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </div>
+        <button id="btn-apply-mappings" class="btn">Save Mappings</button>
+    </div>
+    <button id="btn-confirm-materials" class="btn btn-primary">Confirm &amp; Compute Baseline &rarr;</button>
+</section>
+
+<!-- ===================== SECTION 4: BASELINE ===================== -->
+<section id="sec-baseline" class="card hidden">
+    <h2>4. Baseline Embodied Carbon</h2>
+    <div id="baseline-summary" class="big-number"></div>
+    <div class="grid-2col">
+        <div>
+            <h3>By Lifecycle Stage</h3>
+            <table id="baseline-by-stage" class="mini-table"></table>
+        </div>
+        <div>
+            <h3>By Material</h3>
+            <table id="baseline-by-material" class="mini-table"></table>
+        </div>
+    </div>
+    <button id="btn-go-optimize" class="btn btn-primary">Continue to Optimization &rarr;</button>
+</section>
+
+<!-- ===================== SECTION 5: OPTIMIZE ===================== -->
+<section id="sec-optimize" class="card hidden">
+    <h2>5. Optimization Setup</h2>
+    <div class="grid-2col">
+        <label>Population size
+            <input type="number" id="f-pop" min="20" max="300" value="80">
+        </label>
+        <label>Max iterations
+            <input type="number" id="f-iter" min="20" max="500" value="150">
+        </label>
+        <label>Random seed (optional)
+            <input type="number" id="f-seed" placeholder="(empty = random)">
+        </label>
+        <label>&nbsp;
+            <button id="btn-start-run" class="btn btn-primary">Run All 12 Algorithms &rarr;</button>
+        </label>
+    </div>
+
+    <div id="run-panel" class="hidden">
+        <div class="warn-banner">⚠️ Do not close this tab while the run is in progress.</div>
+
+        <h3>Live Status</h3>
+        <div class="status-row">
+            <div class="progress-bar tall">
+                <div class="progress-fill" id="overall-fill"></div>
+            </div>
+            <span id="overall-label">0 / 12 algorithms</span>
+        </div>
+        <div class="status-row">
+            <strong id="current-algo-name">—</strong>
+            <div class="progress-bar"><div class="progress-fill thin" id="algo-fill"></div></div>
+            <span id="algo-label">iter 0/0</span>
+        </div>
+        <div id="algo-list" class="algo-list"></div>
+
+        <h3>Live Pareto Preview</h3>
+        <div class="chart-box small"><canvas id="chart-live-pareto"></canvas></div>
+    </div>
+</section>
+
+<!-- ===================== SECTION 6: RESULTS ===================== -->
+<section id="sec-results" class="card hidden">
+    <h2>6. Results</h2>
+
+    <h3>Algorithm Comparison — Best Embodied Carbon</h3>
+    <div class="chart-box"><canvas id="chart-comparison"></canvas></div>
+
+    <h3>Convergence (best carbon vs iteration)</h3>
+    <div class="chart-box"><canvas id="chart-convergence"></canvas></div>
+
+    <h3>Pareto Front — Carbon vs Cost</h3>
+    <div class="chart-box"><canvas id="chart-pareto"></canvas></div>
+
+    <h3>Algorithm Ranking</h3>
+    <div class="table-wrap">
+        <table id="ranking-table">
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>Algorithm</th>
+                    <th>Best Carbon (kgCO₂e)</th>
+                    <th>Best Cost</th>
+                    <th>Pareto Count</th>
+                    <th>Hypervolume</th>
+                    <th>Time (s)</th>
+                    <th>Score</th>
+                </tr>
+            </thead>
+            <tbody><!-- filled by app.js --></tbody>
+        </table>
+    </div>
+</section>
+
+<!-- ===================== SECTION 7: REPORT ===================== -->
+<section id="sec-report" class="card hidden">
+    <h2>7. Download Report</h2>
+    <p>Bundle results into your preferred format.</p>
+    <div class="dl-row">
+        <button id="btn-pdf"  class="btn btn-primary">📄 Download PDF Report</button>
+        <button id="btn-csv"  class="btn">⬇ CSV Summary</button>
+        <button id="btn-json" class="btn">⬇ JSON (raw)</button>
+    </div>
+    <p id="pdf-status" class="muted"></p>
+</section>
+
+</main>
+
+<footer class="footer">
+    <small>Embodied Carbon Calculator · Pure PHP · ICE Database · v1.0.0</small>
+</footer>
+
+<!-- ===================== SCRIPTS ===================== -->
+<script src="assets/js/vendor/chart.umd.min.js"></script>
+<script src="assets/js/upload.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/status_poller.js"></script>
+<script src="assets/js/app.js"></script>
+
+</body>
+</html>

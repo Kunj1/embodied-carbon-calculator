@@ -1,0 +1,7 @@
+# Deny all direct access to /storage/* by default.
+# Carbon-engine code reads/writes via PHP, never via the web.
+# Exception: chart PNGs under /storage/results/{job_id}/charts/ are served back
+# to the browser before PDF generation - that exception is whitelisted in the
+# root .htaccess.
+
+Require all denied

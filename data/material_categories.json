@@ -1,0 +1,55 @@
+{
+    "_meta": "Element type -> ordered list of allowable material keys (first = default). Used by both the materials-assignment UI and the optimization decision-variable space.",
+
+    "categories": {
+        "wall": [
+            "brick_clay_perforated", "brick_clay_solid", "block_concrete", "block_aac",
+            "concrete_normal", "concrete_low_carbon", "clt", "timber_softwood_kd"
+        ],
+        "slab": [
+            "concrete_normal", "concrete_low_carbon", "concrete_lightweight",
+            "concrete_high_strength", "clt", "steel_deck"
+        ],
+        "floor": [
+            "concrete_normal", "concrete_low_carbon", "clt", "timber_softwood_kd",
+            "plywood"
+        ],
+        "column": [
+            "concrete_high_strength", "concrete_normal", "steel_universal",
+            "steel_recycled", "glulam"
+        ],
+        "beam": [
+            "concrete_high_strength", "concrete_normal", "steel_universal",
+            "steel_recycled", "glulam"
+        ],
+        "roof": [
+            "concrete_normal", "concrete_low_carbon", "steel_deck", "clt",
+            "clay_tile", "concrete_tile"
+        ],
+        "ceiling": [
+            "gypsum_board", "gypsum_fiberboard", "wood_fibre_board"
+        ],
+        "window": [
+            "glass_double_glazed", "glass_triple_glazed"
+        ],
+        "door": [
+            "timber_solid_door", "steel_door", "aluminum_door"
+        ],
+        "other": [
+            "concrete_normal", "steel_universal", "timber_softwood_kd"
+        ]
+    },
+
+    "default_thickness_mm": {
+        "wall": 200,
+        "slab": 200,
+        "floor": 150,
+        "column": 300,
+        "beam": 300,
+        "roof": 200,
+        "ceiling": 50,
+        "window": 24,
+        "door": 45,
+        "other": 100
+    }
+}

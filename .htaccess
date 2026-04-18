@@ -1,0 +1,47 @@
+# Embodied Carbon Calculator - Root .htaccess
+# Hostinger / Apache 2.4 / PHP 8.x compatible
+
+# Default index
+DirectoryIndex index.html index.php
+
+# Disable directory listings
+Options -Indexes
+
+# Block access to sensitive folders
+RedirectMatch 403 ^/(config|sql|lib|algorithms|storage/(uploads|jobs|results|logs))/.*$
+
+# Allow chart PNGs to be served back to PDF gen (read-only, same-origin)
+<FilesMatch "\.(png|jpg|jpeg)$">
+    <If "%{REQUEST_URI} =~ m#^/storage/results/[^/]+/charts/#">
+        Require all granted
+    </If>
+</FilesMatch>
+
+# PHP runtime tuning (Hostinger usually allows these via .htaccess)
+<IfModule mod_php.c>
+    php_value upload_max_filesize 32M
+    php_value post_max_size 33M
+    php_value memory_limit 256M
+    php_value max_execution_time 90
+    php_flag display_errors Off
+    php_value error_log /home/u_replace_with_hostinger_user/logs/php_error.log
+</IfModule>
+
+# Gzip
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript application/json
+</IfModule>
+
+# CORS not needed (same origin); set sane caching for static
+<FilesMatch "\.(css|js|png|jpg|svg|woff2)$">
+    Header set Cache-Control "public, max-age=86400"
+</FilesMatch>
+
+# Rewrites: allow nice URLs for /api/*
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Direct file/dir requests fall through
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+</IfModule>

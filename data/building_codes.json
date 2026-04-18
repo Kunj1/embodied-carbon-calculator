@@ -1,0 +1,40 @@
+{
+    "_meta": "Optimization constraints per element type. Used by Problem.php as feasibility bounds. Values are conservative defaults aligned with IECC / EN ISO standards; tune per locale.",
+
+    "min_thickness_mm": {
+        "wall": 100,
+        "slab": 120,
+        "floor": 100,
+        "column": 200,
+        "beam": 200,
+        "roof": 100,
+        "ceiling": 12,
+        "window": 6,
+        "door": 35,
+        "other": 50
+    },
+    "max_thickness_mm": {
+        "wall": 500,
+        "slab": 400,
+        "floor": 350,
+        "column": 800,
+        "beam": 800,
+        "roof": 400,
+        "ceiling": 150,
+        "window": 60,
+        "door": 80,
+        "other": 400
+    },
+    "max_u_value_w_m2k": {
+        "wall": 0.30,
+        "slab": 0.25,
+        "floor": 0.25,
+        "roof": 0.20,
+        "ceiling": 0.30,
+        "window": 1.80,
+        "door": 2.00,
+        "column": null,
+        "beam": null,
+        "other": null
+    }
+}
